@@ -1,0 +1,65 @@
+# Simple workflow for deploying static content to GitHub Pages
+name: Deploy static content to Pages (with JS Build)
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ["master"]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # Single deploy job since we're just deploying
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # --- NEW STEPS FOR JAVASCRIPT DEPENDENCIES AND BUILD ---
+
+      - name: Set up Node.js
+        # Use an action to install a specific version of Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20' # Specify the Node.js version you need
+
+      - name: Install dependencies
+        # Runs the command to install all packages listed in package.json
+        run: npm install
+
+      - name: Build static content
+        # Runs your project's build script (e.g., this runs the 'build' script defined in package.json)
+        # This step generates the final deployable files (e.g., in a 'dist' folder)
+        run: npm run build
+
+      # --- END NEW STEPS ---
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # IMPORTANT: Change 'path: .', to the directory where your build process outputs the static files
+          # Common examples: 'dist', 'build', 'public'
+          path: 'dist'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

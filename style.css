@@ -1,0 +1,246 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Castoro Titling', serif;
+    font-weight: bold;
+    background-color: #f8f8f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+section {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    text-align: center;
+
+}
+
+
+h1,h2{
+    font-family: "Ballet", cursive;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 150px;
+}
+
+
+
+p{
+    font-family: "Castoro Titling", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+h1>span{
+    font-family: "Rosarivo", cursive;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 50px;
+}
+
+#myVideo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -1;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+}
+
+#banner{
+    position: relative;
+    z-index: 1;
+    height: 100%; /* Full viewport height */
+    overflow: hidden;
+    color: #fff;
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+#banner>div>p{
+    letter-spacing: 15px;
+}
+
+#banner-info{
+    display: grid;
+    grid-template-columns: repeat(2,50%);
+    letter-spacing: 15px;
+    justify-content: center;
+}
+
+#banner::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #000000;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.5) 100%);
+    z-index: -1; /* places it behind the content */
+}
+
+#banner-description{
+    font-family: "Castoro Titling", serif;
+    letter-spacing: 0px!important;
+}
+
+#rsvp{
+    background: url("Assets/rsvp-background.jpg") no-repeat center center;
+    background-size: cover;
+}
+
+@media only screen and (max-width: 600px){
+    #banner{
+
+    }
+}
+
+.rsvp-container {
+    background-color: transparent;
+    padding: 30px;
+    border: 2px solid #ffffff;       /* visible white border */
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    min-height: auto;
+    transform: none;
+    margin-top: 20px;
+}
+
+.rsvp-container > h1 {
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.rsvp-container > p {
+    color: #ffffff;
+    margin-bottom: 30px;
+}
+
+.rsvp-container .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.rsvp-container label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.rsvp-container input[type="text"],
+.rsvp-container input[type="number"],
+.rsvp-container select,
+.rsvp-container textarea {
+    width: calc(100% - 20px); /* Account for padding */
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box; /* Include padding in element's total width/height */
+}
+
+.rsvp-container textarea {
+    resize: vertical;
+}
+
+.rsvp-container button {
+    background-color: #32302e; /* Example wedding-themed color */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: block;
+    margin: 2em auto 0 auto; /* Center button */
+}
+
+.rsvp-container button:hover {
+    background-color: #1f1c1a; /* Darker shade on hover */
+}
+
+/* Dark background overlay when feedback appears */
+.rsvp-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.45); /* darker translucent */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease;
+    z-index: 9997;
+}
+
+/* Active overlay */
+.rsvp-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Center feedback bubble */
+.rsvp-feedback {
+    position: fixed;
+    left: 50%;
+    top: 35%; /* higher on the screen */
+    transform: translate(-50%, -50%) scale(0.94);
+    padding: 24px 32px;
+    font-size: 18px;
+    background: #f7f7f7;         /* soft elegant grey */
+    color: #333;
+    border-radius: 20px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    opacity: 0;
+    transition: opacity .25s ease, transform .25s cubic-bezier(.2,.9,.3,1);
+    z-index: 9998;
+    pointer-events: none;
+    text-align: center;
+    font-family: inherit;
+    max-width: 80%;
+}
+
+/* Visible */
+.rsvp-feedback.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto;
+}
+
+/* Error theme */
+.rsvp-feedback.error {
+    background: #fbeaea;
+    color: #a33;
+}
+
+@media (max-width: 480px) {
+    .rsvp-feedback {
+        padding: 18px 20px;
+        font-size: 16px;
+        max-width: 90%;
+    }
+}
+
